@@ -1,0 +1,521 @@
+basePath: /
+definitions:
+  github_com_frankillin_accessra-api-go_internal_modules_resource.Resource:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_modules_contact.Contact:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_modules_contact.CreateContactRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+    type: object
+  internal_modules_contact.UpdateContactRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+    type: object
+  internal_modules_message.CreateMessageRequest:
+    properties:
+      contact_id:
+        type: string
+      content:
+        type: string
+      direction:
+        type: string
+    type: object
+  internal_modules_message.Message:
+    properties:
+      contact_id:
+        type: string
+      content:
+        type: string
+      created_at:
+        type: string
+      direction:
+        type: string
+      id:
+        type: string
+      sent_at:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_modules_message.UpdateMessageRequest:
+    properties:
+      content:
+        type: string
+      direction:
+        type: string
+    type: object
+  internal_modules_privilege.CreatePrivilegeRequest:
+    properties:
+      create:
+        type: boolean
+      delete:
+        type: boolean
+      edit:
+        type: boolean
+      resource_id:
+        type: string
+      role_id:
+        type: string
+      update:
+        type: boolean
+    required:
+    - resource_id
+    - role_id
+    type: object
+  internal_modules_privilege.UpdatePrivilegeRequest:
+    properties:
+      create:
+        type: boolean
+      delete:
+        type: boolean
+      edit:
+        type: boolean
+      update:
+        type: boolean
+    type: object
+  internal_modules_privilege.UserPrivilegeMatrix:
+    properties:
+      create:
+        type: boolean
+      created_at:
+        type: string
+      delete:
+        type: boolean
+      edit:
+        description: Read? In JS it was 'edit' but often 'read' is implied or separate.
+        type: boolean
+      id:
+        type: string
+      resource:
+        allOf:
+        - $ref: '#/definitions/github_com_frankillin_accessra-api-go_internal_modules_resource.Resource'
+        description: Virtual field for response, not stored in Tenant DB (stored in
+          Management DB)
+      resource_id:
+        type: string
+      role_id:
+        type: string
+      update:
+        type: boolean
+      updated_at:
+        type: string
+    type: object
+  internal_modules_role.CreateRoleRequest:
+    properties:
+      name:
+        type: string
+    type: object
+  internal_modules_role.Role:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+host: localhost:8282
+info:
+  contact: {}
+  description: Multi-tenant SaaS API with Server Scaling
+  title: Accessra API
+  version: "1.0"
+paths:
+  /contacts:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_modules_contact.Contact'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get all contacts
+      tags:
+      - Contact
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create Contact Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_contact.CreateContactRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_modules_contact.Contact'
+      security:
+      - BearerAuth: []
+      summary: Create new contact
+      tags:
+      - Contact
+  /contacts/{id}:
+    delete:
+      parameters:
+      - description: Contact ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete contact
+      tags:
+      - Contact
+    get:
+      parameters:
+      - description: Contact ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_modules_contact.Contact'
+      security:
+      - BearerAuth: []
+      summary: Get contact by ID
+      tags:
+      - Contact
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Contact ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update Contact Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_contact.UpdateContactRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_modules_contact.Contact'
+      security:
+      - BearerAuth: []
+      summary: Update contact
+      tags:
+      - Contact
+  /messages:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_modules_message.Message'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get all messages
+      tags:
+      - Message
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create Message Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_message.CreateMessageRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_modules_message.Message'
+      security:
+      - BearerAuth: []
+      summary: Create new message
+      tags:
+      - Message
+  /messages/{id}:
+    delete:
+      parameters:
+      - description: Message ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete message
+      tags:
+      - Message
+    get:
+      parameters:
+      - description: Message ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_modules_message.Message'
+      security:
+      - BearerAuth: []
+      summary: Get message by ID
+      tags:
+      - Message
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Message ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update Message Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_message.UpdateMessageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_modules_message.Message'
+      security:
+      - BearerAuth: []
+      summary: Update message
+      tags:
+      - Message
+  /roles:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_modules_role.Role'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get all roles
+      tags:
+      - Role
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create Role Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_role.CreateRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_modules_role.Role'
+      security:
+      - BearerAuth: []
+      summary: Create new role
+      tags:
+      - Role
+  /user-privilege-matrix:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_modules_privilege.UserPrivilegeMatrix'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get all privilege matrices
+      tags:
+      - Privilege
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Create Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_privilege.CreatePrivilegeRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_modules_privilege.UserPrivilegeMatrix'
+      security:
+      - BearerAuth: []
+      summary: Create privilege matrix
+      tags:
+      - Privilege
+  /user-privilege-matrix/{roleId}/{resourceId}:
+    delete:
+      parameters:
+      - description: Role ID
+        in: path
+        name: roleId
+        required: true
+        type: string
+      - description: Resource ID
+        in: path
+        name: resourceId
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete privilege matrix
+      tags:
+      - Privilege
+    get:
+      parameters:
+      - description: Role ID
+        in: path
+        name: roleId
+        required: true
+        type: string
+      - description: Resource ID
+        in: path
+        name: resourceId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_modules_privilege.UserPrivilegeMatrix'
+      security:
+      - BearerAuth: []
+      summary: Get privilege matrix by Role and Resource
+      tags:
+      - Privilege
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Role ID
+        in: path
+        name: roleId
+        required: true
+        type: string
+      - description: Resource ID
+        in: path
+        name: resourceId
+        required: true
+        type: string
+      - description: Update Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_privilege.UpdatePrivilegeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_modules_privilege.UserPrivilegeMatrix'
+      security:
+      - BearerAuth: []
+      summary: Update privilege matrix
+      tags:
+      - Privilege
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

@@ -1,0 +1,27 @@
+{
+    "name": "Accessra Tenant API",
+    "image": "mcr.microsoft.com/devcontainers/go:1",
+    "features": {
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "go.toolsManagement.checkForUpdates": "local",
+                "go.useLanguageServer": true,
+                "go.gopath": "/go"
+            },
+            "extensions": [
+                "golang.go",
+                "mickeyboxell.swagger",
+                "mtxr.sqltools"
+            ]
+        }
+    },
+    "forwardPorts": [
+        8283,
+        8080
+    ],
+    "postCreateCommand": "go install github.com/air-verse/air@latest && go install github.com/swaggo/swag/cmd/swag@latest && go install github.com/pressly/goose/v3/cmd/goose@latest",
+    "remoteUser": "vscode"
+}
